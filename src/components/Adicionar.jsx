@@ -8,8 +8,24 @@ export function Adicionar() {
     e.preventDefault();
     if (newtask.trim() === '') return;
 
-    setTask([...task, newtask]);
+
+    const newTaskObject = {
+      text: newtask,
+      completed: false
+    };
+
+    setTask([...task, newTaskObject]);
     setNewTask('');
+  }
+
+  function toggleTask(index) {
+    const novaLista = task.map((item, i) => {
+      if (i === index) {
+        return { ...item, completed: !item.completed };
+      }
+      return item;
+    });
+    setTask(novaLista);
   }
 
   function deletetask(index) {
@@ -35,7 +51,17 @@ export function Adicionar() {
 
       {task.map((item, index) => (
         <div className="task" key={index}>
-          <span>{item}</span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+            <input 
+              type="checkbox" 
+              checked={item.completed} 
+              onChange={() => toggleTask(index)} 
+            />
+            <span style={{ textDecoration: item.completed ? 'line-through' : 'none' }}>
+              {item.text}
+            </span>
+          </div>
+
           <button className="delete-btn" onClick={() => deletetask(index)}>
             Delete
           </button>
